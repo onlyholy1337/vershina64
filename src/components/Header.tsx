@@ -27,24 +27,13 @@ export const Header: React.FC = () => {
     >
       <div className="page-wrap flex h-16 items-center justify-between gap-4">
         <a href="#" className="flex items-center gap-3 min-w-0">
-          {/* Geometric mountain peak mark for Вершина */}
-          <span
-            className="flex h-9 w-9 shrink-0 items-center justify-center border"
-            style={{
-              backgroundColor: 'var(--bg-elevated)',
-              borderColor: 'var(--accent-primary)',
-              borderRadius: 'var(--r-sm)',
-            }}
-          >
-            <svg viewBox="0 0 28 28" className="h-5 w-5" fill="none" aria-hidden="true">
-              <path
-                d="M3.5 21.5L11.5 7.5L16.5 15.5L19.5 11.5L24.5 21.5H3.5Z"
-                stroke="var(--accent-primary)"
-                strokeWidth="2"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
+          {/* Real Вершина studio logo */}
+          <img
+            src="images/vershina-logo.jpg"
+            alt={currentStudio.name}
+            className="h-9 w-9 shrink-0 rounded-full border object-cover"
+            style={{ borderColor: 'var(--accent-primary)' }}
+          />
           <span className="min-w-0">
             <span
               className="block truncate text-sm font-extrabold tracking-tight sm:text-base"

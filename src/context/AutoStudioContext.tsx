@@ -13,7 +13,7 @@ import type {
 import { formatDuration, formatPrice, slugifyRu } from '../utils/format'
 import { computeEndTime } from '../utils/schedule'
 
-const STUDIOS_STORAGE_KEY = 'vershina64_studios_v2'
+const STUDIOS_STORAGE_KEY = 'vershina64_studios_v3'
 const BOOKINGS_STORAGE_KEY = 'vershina64_bookings_v2'
 const ESTIMATES_STORAGE_KEY = 'vershina64_estimates_v2'
 
