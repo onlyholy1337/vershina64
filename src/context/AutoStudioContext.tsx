@@ -11,11 +11,11 @@ import type {
   ThemeId,
 } from '../types/auto'
 import { formatDuration, formatPrice, slugifyRu } from '../utils/format'
-import { computeEndTime, getDateOptions } from '../utils/schedule'
+import { computeEndTime } from '../utils/schedule'
 
-const STUDIOS_STORAGE_KEY = 'vershina64_studios_v1'
-const BOOKINGS_STORAGE_KEY = 'vershina64_bookings_v1'
-const ESTIMATES_STORAGE_KEY = 'vershina64_estimates_v1'
+const STUDIOS_STORAGE_KEY = 'vershina64_studios_v2'
+const BOOKINGS_STORAGE_KEY = 'vershina64_bookings_v2'
+const ESTIMATES_STORAGE_KEY = 'vershina64_estimates_v2'
 
 export interface NewAutoStudioMeta {
   name: string
@@ -118,132 +118,11 @@ interface AutoStudioContextValue {
 const AutoStudioContext = createContext<AutoStudioContextValue | null>(null)
 
 function buildSeededBookings(): AutoBookingRecord[] {
-  const days = getDateOptions(2)
-  const today = days[0]
-  const tomorrow = days[1]
-  const nowIso = new Date().toISOString()
-
-  return [
-    {
-      id: 'VR-4011',
-      createdAt: nowIso,
-      studioId: 'vershina-64',
-      studioName: 'Вершина',
-      clientName: 'Игорь Сергеевич',
-      clientPhone: '+7 (927) 412-19-88',
-      carModel: 'BMW X5 (G05)',
-      carPlate: 'О412ТК64',
-      carClassId: 'suv',
-      clientComment: 'Доклейка элементов в бронеплёнку + полировка',
-      selectedServices: [
-        { id: 'srv-ppf-front', title: 'Оклейка зон риска полиуретаном PPF (с разбором)', price: 70200, durationMin: 480 },
-      ],
-      discountApplied: 3000,
-      totalPrice: 67200,
-      totalDurationMin: 480,
-      masterName: 'Артём Соколов',
-      bayLabel: 'Бокс №1 · Оклейка и арматурка',
-      dateIso: today.iso,
-      dateLabel: 'Сегодня',
-      timeSlot: '10:00',
-      endTime: '18:00',
-      status: 'in_bay',
-      source: 'website',
-    },
-    {
-      id: 'VR-4012',
-      createdAt: nowIso,
-      studioId: 'vershina-64',
-      studioName: 'Вершина',
-      clientName: 'Максим К.',
-      clientPhone: '+7 (937) 805-33-14',
-      carModel: 'Hyundai Sonata 2021',
-      carPlate: 'К884МН64',
-      carClassId: 'sedan',
-      clientComment: 'Тонировка задней полусферы Sun Control по акции',
-      selectedServices: [
-        { id: 'srv-tint-suncontrol', title: 'Тонировка задней полусферы плёнкой Sun Control', price: 5000, durationMin: 120 },
-      ],
-      discountApplied: 0,
-      totalPrice: 5000,
-      totalDurationMin: 120,
-      masterName: 'Дмитрий Волков',
-      bayLabel: 'Бокс №2 · Полировка и керамика',
-      dateIso: today.iso,
-      dateLabel: 'Сегодня',
-      timeSlot: '11:00',
-      endTime: '13:00',
-      status: 'new',
-      source: 'website',
-    },
-    {
-      id: 'VR-4013',
-      createdAt: nowIso,
-      studioId: 'vershina-64',
-      studioName: 'Вершина',
-      clientName: 'Елена В.',
-      clientPhone: '+7 (927) 619-70-22',
-      carModel: 'Geely Monjaro 2024',
-      carPlate: '',
-      carClassId: 'crossover',
-      clientComment: 'Химчистка салона + озонация к выходным',
-      selectedServices: [
-        { id: 'srv-int-clean', title: 'Детейлинг-химчистка салона', price: 13800, durationMin: 480 },
-        { id: 'srv-int-ozone', title: 'Озонация салона (удаление запахов и бактерий)', price: 1000, durationMin: 60 },
-      ],
-      discountApplied: 0,
-      totalPrice: 14800,
-      totalDurationMin: 540,
-      masterName: 'Сергей Никифоров',
-      bayLabel: 'Бокс №3 · Салон и озонация',
-      dateIso: tomorrow.iso,
-      dateLabel: 'Завтра',
-      timeSlot: '10:00',
-      endTime: '19:00',
-      status: 'new',
-      source: 'website',
-    },
-  ]
+  return []
 }
 
 function buildSeededEstimates(): PhotoEstimateRecord[] {
-  const nowIso = new Date().toISOString()
-  return [
-    {
-      id: 'EST-804',
-      createdAt: nowIso,
-      studioId: 'vershina-64',
-      studioName: 'Вершина',
-      clientName: 'Андрей К.',
-      clientPhone: '+7 (927) 551-20-48',
-      carModel: 'Toyota RAV4 2022',
-      workTypes: ['Оклейка плёнкой PPF', 'Полировка фар и защита'],
-      comment: 'Нужно оклеить переднюю часть с разбором и отполировать фары перед зимними трассами.',
-      replyChannel: 'Telegram',
-      photos: ['images/ba-bumper-before.jpg'],
-      status: 'new',
-      estimatePriceText: '56 000 – 62 000 ₽',
-      estimateDurationText: '1,5 рабочих дня',
-      masterComment: '',
-    },
-    {
-      id: 'EST-803',
-      createdAt: nowIso,
-      studioId: 'vershina-64',
-      studioName: 'Вершина',
-      clientName: 'Денис П.',
-      clientPhone: '+7 (937) 210-94-11',
-      carModel: 'Mercedes-Benz E-Class W213',
-      workTypes: ['Восстановительная полировка', 'Керамика на кузов'],
-      comment: 'Тёмный лак в паутинке после щёточных моек. Хочу подготовить к зиме и закрыть керамикой.',
-      replyChannel: 'MAX',
-      photos: ['images/ba-polish-before.jpg'],
-      status: 'priced',
-      estimatePriceText: '36 000 – 40 000 ₽',
-      estimateDurationText: '2 рабочих дня',
-      masterComment: 'Необходим замер толщиномером на приёмке, делаем мягкую коррекцию и керамику в 2 слоя.',
-    },
-  ]
+  return []
 }
 
 function cloneStudioPreset(base: AutoStudioConfig, meta: NewAutoStudioMeta): AutoStudioConfig {
@@ -434,7 +313,11 @@ export const AutoStudioProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [bookings, setBookings] = useState<AutoBookingRecord[]>(initialData.bookings)
   const [photoEstimates, setPhotoEstimates] = useState<PhotoEstimateRecord[]>(initialData.estimates)
 
-  const [isOwnerAdminOpen, setOwnerAdminOpen] = useState(false)
+  const [isOwnerAdminOpen, setOwnerAdminOpen] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false
+    const params = new URLSearchParams(window.location.search)
+    return params.get('admin') === '1' || window.location.hash === '#admin'
+  })
   const [ownerTab, setOwnerTab] = useState<OwnerTabId>('schedule')
   const [isBookingOpen, setBookingOpen] = useState(false)
   const [bookingPrefill, setBookingPrefill] = useState<AutoBookingPrefill | null>(null)
@@ -689,6 +572,10 @@ export const AutoStudioProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
   const closeOwnerAdmin = useCallback(() => {
     setOwnerAdminOpen(false)
+    if (typeof window !== 'undefined') {
+      const cleanUrl = window.location.pathname
+      window.history.replaceState({}, '', cleanUrl)
+    }
   }, [])
 
   const openBooking = useCallback((prefill?: AutoBookingPrefill) => {

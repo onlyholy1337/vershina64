@@ -1,5 +1,5 @@
 import React from 'react'
-import { CheckCircle2, SlidersHorizontal } from 'lucide-react'
+import { CheckCircle2 } from 'lucide-react'
 import { AutoConfigurator } from './components/AutoConfigurator'
 import { BeforeAfterSection } from './components/BeforeAfterSection'
 import { BookingModal } from './components/BookingModal'
@@ -14,8 +14,7 @@ import { WorkshopAndMastersSection } from './components/WorkshopAndMastersSectio
 import { useAutoStudio } from './context/AutoStudioContext'
 
 export const App: React.FC = () => {
-  const { currentStudio, isOwnerAdminOpen, openOwnerAdmin, newBookingsCount, newEstimatesCount, toastMessage } = useAutoStudio()
-  const unreadTotal = newBookingsCount + newEstimatesCount
+  const { currentStudio, isOwnerAdminOpen, toastMessage } = useAutoStudio()
 
   const themeStyle: React.CSSProperties = {
     backgroundColor: 'var(--bg-primary)',
@@ -48,22 +47,6 @@ export const App: React.FC = () => {
 
           <Footer />
           <BookingModal />
-
-          <button
-            type="button"
-            data-testid="open-owner-admin-btn"
-            onClick={() => openOwnerAdmin('schedule')}
-            className="btn-machined fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 border px-3.5 py-2 text-xs font-bold shadow-xl sm:bottom-5 sm:left-5"
-            style={{
-              backgroundColor: 'var(--bg-elevated)',
-              borderColor: 'var(--accent-primary)',
-              color: 'var(--ink-primary)',
-              borderRadius: 'var(--r-btn)',
-            }}
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" style={{ color: 'var(--accent-primary)' }} />
-            <span>Кабинет владельца ({unreadTotal})</span>
-          </button>
         </>
       )}
 
